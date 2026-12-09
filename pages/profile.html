@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Perfil - Sistema de Usuarios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-neutral-100 text-neutral-900 min-h-screen antialiased">
+    <main class="max-w-xl mx-auto px-4 py-10">
+      <div class="bg-white border border-neutral-200 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="border-b border-neutral-200 pb-4 mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            Cuenta de usuario
+          </p>
+          <h1 class="text-2xl font-bold text-neutral-950 mt-1">Editar perfil</h1>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-between gap-3 bg-neutral-900 text-white rounded-xl px-4 py-3 mb-6 text-sm">
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="./home.html"
+              class="text-neutral-200 hover:text-emerald-400 font-medium transition"
+            >
+              Volver al inicio
+            </a>
+            <a
+              id="admin-link"
+              href="./admin.html"
+              hidden
+              class="text-emerald-400 hover:text-emerald-300 font-medium transition"
+            >
+              Gestión de usuarios
+            </a>
+          </div>
+          <button
+            type="button"
+            id="logout-btn"
+            class="bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer"
+          >
+            Cerrar sesión
+          </button>
+        </nav>
+
+        <form id="profile-form" novalidate class="space-y-4">
+          <div>
+            <label for="nombre" class="block text-sm font-medium text-neutral-900 mb-1">
+              Nombre
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              required
+              class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+            />
+            <small data-error="nombre" class="block text-xs text-red-600 mt-1"></small>
+          </div>
+
+          <div>
+            <label for="apellido" class="block text-sm font-medium text-neutral-900 mb-1">
+              Apellido
+            </label>
+            <input
+              type="text"
+              id="apellido"
+              name="apellido"
+              required
+              class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+            />
+            <small data-error="apellido" class="block text-xs text-red-600 mt-1"></small>
+          </div>
+
+          <div>
+            <label for="correo" class="block text-sm font-medium text-neutral-900 mb-1">
+              Correo
+            </label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              required
+              class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+            />
+            <small data-error="correo" class="block text-xs text-red-600 mt-1"></small>
+          </div>
+
+          <div>
+            <label for="contraseña" class="block text-sm font-medium text-neutral-900 mb-1">
+              Nueva contraseña (opcional)
+            </label>
+            <input
+              type="password"
+              id="contraseña"
+              name="contraseña"
+              class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+            />
+            <small data-error="contraseña" class="block text-xs text-red-600 mt-1"></small>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition cursor-pointer"
+            >
+              Guardar cambios
+            </button>
+          </div>
+        </form>
+
+        <p
+          id="profile-feedback"
+          class="mt-4 text-sm font-medium text-emerald-700 min-h-[1.25rem]"
+        ></p>
+      </div>
+    </main>
+
+    <script type="module" src="../js/profile.js"></script>
+  </body>
+</html>

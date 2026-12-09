@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Usuarios - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-neutral-100 text-neutral-900 min-h-screen antialiased">
+    <main class="max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <div class="bg-white border border-neutral-200 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="border-b border-neutral-200 pb-4 mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            Administración
+          </p>
+          <h1 class="text-2xl font-bold text-neutral-950 mt-1">
+            Panel de Administración de Usuarios
+          </h1>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-between gap-3 bg-neutral-900 text-white rounded-xl px-4 py-3 text-sm">
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="./home.html"
+              class="text-neutral-200 hover:text-emerald-400 font-medium transition"
+            >
+              Inicio
+            </a>
+            <a
+              href="./profile.html"
+              class="text-neutral-200 hover:text-emerald-400 font-medium transition"
+            >
+              Mi perfil
+            </a>
+          </div>
+          <button
+            type="button"
+            id="logout-btn"
+            class="bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer"
+          >
+            Cerrar sesión
+          </button>
+        </nav>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <section class="xl:col-span-4 bg-white border border-neutral-200 rounded-2xl shadow-sm p-6">
+          <h2 id="form-title" class="text-lg font-bold text-neutral-950 mb-4">
+            Crear nuevo usuario
+          </h2>
+
+          <form id="admin-user-form" novalidate class="space-y-4">
+            <input type="hidden" id="editing-email" name="editingEmail" />
+
+            <div>
+              <label for="nombre" class="block text-sm font-medium text-neutral-900 mb-1">
+                Nombre
+              </label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+              />
+              <small data-error="nombre" class="block text-xs text-red-600 mt-1"></small>
+            </div>
+
+            <div>
+              <label for="apellido" class="block text-sm font-medium text-neutral-900 mb-1">
+                Apellido
+              </label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                required
+                class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+              />
+              <small data-error="apellido" class="block text-xs text-red-600 mt-1"></small>
+            </div>
+
+            <div>
+              <label for="correo" class="block text-sm font-medium text-neutral-900 mb-1">
+                Correo
+              </label>
+              <input
+                type="email"
+                id="correo"
+                name="correo"
+                required
+                class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+              />
+              <small data-error="correo" class="block text-xs text-red-600 mt-1"></small>
+            </div>
+
+            <div>
+              <label
+                for="contraseña"
+                id="password-label"
+                class="block text-sm font-medium text-neutral-900 mb-1"
+              >
+                Contraseña
+              </label>
+              <input
+                type="password"
+                id="contraseña"
+                name="contraseña"
+                class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+              />
+              <small data-error="contraseña" class="block text-xs text-red-600 mt-1"></small>
+            </div>
+
+            <div>
+              <label for="rol" class="block text-sm font-medium text-neutral-900 mb-1">
+                Rol
+              </label>
+              <select
+                id="rol"
+                name="rol"
+                class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+              >
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+              </select>
+              <small data-error="rol" class="block text-xs text-red-600 mt-1"></small>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <button
+                type="submit"
+                id="submit-btn"
+                class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition cursor-pointer"
+              >
+                Guardar usuario
+              </button>
+              <button
+                type="button"
+                id="cancel-edit-btn"
+                hidden
+                class="bg-neutral-900 hover:bg-neutral-800 text-white font-medium py-2.5 px-4 rounded-lg text-sm transition cursor-pointer"
+              >
+                Cancelar edición
+              </button>
+            </div>
+          </form>
+
+          <p
+            id="admin-feedback"
+            class="mt-4 text-sm font-medium text-emerald-700 min-h-[1.25rem]"
+          ></p>
+        </section>
+
+        <section class="xl:col-span-8 bg-white border border-neutral-200 rounded-2xl shadow-sm p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-neutral-950">
+              Usuarios registrados (<span id="total-users" class="text-emerald-700">0</span>)
+            </h2>
+          </div>
+
+          <div class="overflow-x-auto border border-neutral-200 rounded-xl">
+            <table class="min-w-full text-left text-sm border-collapse">
+              <thead class="bg-neutral-900 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-3 font-semibold">Nombre</th>
+                  <th class="py-3 px-3 font-semibold">Apellido</th>
+                  <th class="py-3 px-3 font-semibold">Correo</th>
+                  <th class="py-3 px-3 font-semibold">Rol</th>
+                  <th class="py-3 px-3 font-semibold">Acciones</th>
+                </tr>
+              </thead>
+              <tbody
+                id="users-table-body"
+                class="divide-y divide-neutral-200 bg-white text-neutral-800"
+              ></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="../js/admin.js"></script>
+  </body>
+</html>

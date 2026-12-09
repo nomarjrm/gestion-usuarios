@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-neutral-100 text-neutral-900 min-h-screen antialiased flex items-center justify-center px-4 py-10">
+    <main class="w-full max-w-md">
+      <div class="bg-white border border-neutral-200 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-2 border-b border-neutral-200 pb-4 mb-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+              Acceso al sistema
+            </p>
+            <h1 class="text-2xl font-bold text-neutral-950 mt-1">Iniciar sesión</h1>
+          </div>
+          <a
+            href="../index.html"
+            class="text-xs font-medium text-neutral-600 hover:text-neutral-950 underline underline-offset-4 transition"
+          >
+            Volver al inicio
+          </a>
+        </div>
+
+        <form id="login-form" novalidate class="space-y-4">
+          <div>
+            <label for="correo" class="block text-sm font-medium text-neutral-900 mb-1">
+              Correo
+            </label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              required
+              class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+            />
+            <small data-error="correo" class="block text-xs text-red-600 mt-1"></small>
+          </div>
+
+          <div>
+            <label for="contraseña" class="block text-sm font-medium text-neutral-900 mb-1">
+              Contraseña
+            </label>
+            <input
+              type="password"
+              id="contraseña"
+              name="contraseña"
+              required
+              class="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 focus:bg-white focus:border-emerald-600 focus:outline-none transition"
+            />
+            <small data-error="contraseña" class="block text-xs text-red-600 mt-1"></small>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition cursor-pointer"
+            >
+              Entrar
+            </button>
+          </div>
+        </form>
+
+        <p
+          id="form-feedback"
+          class="mt-4 text-sm font-medium text-red-600 min-h-[1.25rem]"
+        ></p>
+
+        <div class="mt-6 pt-4 border-t border-neutral-200 text-center text-sm text-neutral-600">
+          <p>
+            ¿No tienes cuenta?
+            <a
+              href="./register.html"
+              class="font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-4 transition"
+            >
+              Regístrate aquí
+            </a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="../js/auth.js"></script>
+  </body>
+</html>

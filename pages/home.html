@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio - Sistema de Usuarios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-neutral-100 text-neutral-900 min-h-screen antialiased">
+    <main class="max-w-2xl mx-auto px-4 py-10">
+      <div class="bg-white border border-neutral-200 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="border-b border-neutral-200 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+              Panel principal
+            </p>
+            <h1 id="welcome-title" class="text-2xl font-bold text-neutral-950 mt-1">
+              Bienvenido
+            </h1>
+          </div>
+
+          <div class="inline-flex items-center gap-2 bg-neutral-100 border border-neutral-200 rounded-full px-3.5 py-1.5 text-sm self-start sm:self-auto">
+            <span class="text-neutral-600">Rol actual:</span>
+            <strong id="current-role" class="font-semibold text-emerald-700 uppercase tracking-wide">-</strong>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-between gap-3 bg-neutral-900 text-white rounded-xl px-4 py-3 text-sm">
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="./profile.html"
+              class="text-neutral-200 hover:text-emerald-400 font-medium transition"
+            >
+              Mi perfil
+            </a>
+            <a
+              id="admin-link"
+              href="./admin.html"
+              hidden
+              class="text-emerald-400 hover:text-emerald-300 font-medium transition"
+            >
+              Gestión de usuarios
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="toggle-role-btn"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+            >
+              Cambiar rol
+            </button>
+            <button
+              type="button"
+              id="logout-btn"
+              class="bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 rounded-lg px-3 py-1.5 text-xs font-medium transition cursor-pointer"
+            >
+              Cerrar sesión
+            </button>
+          </div>
+        </nav>
+
+        <p
+          id="role-feedback"
+          class="mt-4 text-sm font-medium text-emerald-700 min-h-[1.25rem]"
+        ></p>
+      </div>
+    </main>
+
+    <script type="module" src="../js/home.js"></script>
+  </body>
+</html>
